@@ -49,7 +49,7 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 #tap{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--bottom);font-size:14px;border-radius:25px;padding:9px 16px;background:#0b2739ac;white-space:nowrap}
 #touch{display:none}.mobile #touch{display:block}.mobile #tips{display:none}.mobile #tap{bottom:auto;top:19%}
 #rotate{display:none;z-index:12;background:#10363b}#rotate svg{width:64px;height:64px;color:var(--a);margin-bottom:20px}
-@media (orientation:portrait){#rotate{display:grid}}
+
 @media(max-height:535px){body{--up:10px;--bottom:max(10px,env(safe-area-inset-bottom));--edge:max(13px,env(safe-area-inset-left),env(safe-area-inset-right))}.icon{width:35px;height:35px;font-size:13px}#loc{font-size:12px;padding:7px 12px}#credit{font-size:10px}#panel{padding:16px 21px}.option{margin:10px 0}#info{font-size:13px;margin-top:8px}.buttons{margin-top:11px}#pad{width:108px;height:108px}.action{width:53px;height:53px;font-size:16px}#blast{width:74px;height:74px;font-size:23px}#jump{bottom:calc(var(--bottom) + 96px)}#aim{right:calc(var(--edge) + 99px)}}
 #durability{position:absolute;left:50%;transform:translateX(-50%);top:var(--up);padding:7px 14px 9px;background:#112c36da;border:1px solid #ffffff54;border-radius:15px;display:grid;gap:5px;min-width:130px;color:white;box-shadow:0 3px 12px #001d3027}
 #focusName{font-size:14px;font-weight:700;text-align:center;letter-spacing:.08em}
@@ -57,6 +57,21 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 @media(max-width:720px){#durability{top:52px;padding:5px 10px;min-width:105px}.mobile #durability:not([hidden])~#tap{display:none}}
 
 .rotateCard{width:min(380px,88vw);padding:24px 12px}.rotateCard h2{font-size:22px;margin:0 0 22px}.rotateCard #portraitFull{padding:15px 23px;font-size:17px;min-height:52px}.rotateCard p{font-size:14px;line-height:1.8;margin:22px 0 0;color:#d5e6df}.rotateCard #portraitFull svg{width:24px;height:24px;margin:0}
+@media (orientation:portrait){
+ body{--edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ #rotate{display:none}
+ #loc{font-size:11px;padding:8px 9px;max-width:calc(100vw - 150px);white-space:nowrap}
+ #tools{gap:7px}.icon{width:36px;height:36px}
+ #home{padding-left:7vw;align-items:flex-start;padding-top:22dvh}
+ .copy{margin-top:0}h1{font-size:clamp(38px,11vw,74px)}
+ #credit{font-size:10px;max-width:85vw;text-align:right}
+ #pad{left:var(--edge);right:auto;width:108px;height:108px;bottom:calc(var(--bottom) + 20px)}
+ #blast{right:var(--edge);width:72px;height:72px;bottom:calc(var(--bottom) + 20px);font-size:25px}
+ #aim{right:calc(var(--edge) + 86px);bottom:calc(var(--bottom) + 30px);width:48px;height:48px}
+ #jump{right:calc(var(--edge) + 10px);bottom:calc(var(--bottom) + 112px);width:52px;height:52px}
+ .mobile #tap{top:21%;font-size:12px;max-width:90vw;white-space:normal;text-align:center}
+ #durability{top:calc(var(--up) + 49px);max-width:86vw}
+}
 </style></head>
 <body><canvas id="view"></canvas><div id="wrap">
 <div id="home" class="veil"><div class="copy"><div class="eyebrow">Yangzijin Campus</div><h1><strong>扬子津</strong>奶蛙漫游记</h1><button class="primary" id="start" data-icon="play">开始游戏</button></div>
@@ -76,7 +91,7 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 <script>
 window.GAME_ASSET_BASE='./';
 (async()=>{
-const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v5.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v5.js','./fast-v5.js'];
+const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v6.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v6.js','./fast-v6.js'];
 let timers=[],cs=urls.map(()=>new AbortController()),winner=-1;
 try{
 const code=await Promise.any(urls.map((url,i)=>new Promise((resolve,reject)=>{
