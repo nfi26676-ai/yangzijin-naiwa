@@ -55,6 +55,8 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 #focusName{font-size:14px;font-weight:700;text-align:center;letter-spacing:.08em}
 #cells{display:flex;gap:3px}#cells i{background:#ffffff38;width:16px;flex:1;height:5px;display:block;border-radius:2px}#cells .live{background:#ffd05e}#cells.fine{height:5px;background:#ffffff2e;border-radius:5px;overflow:hidden;width:100%}#cells.fine i{flex:none;transition:width .19s}#durability #focusName{white-space:nowrap}#durability.down #cells{display:none}#durability.down{color:#ffda72;padding:9px 16px}
 @media(max-width:720px){#durability{top:52px;padding:5px 10px;min-width:105px}.mobile #durability:not([hidden])~#tap{display:none}}
+
+.rotateCard{width:min(380px,88vw);padding:24px 12px}.rotateCard h2{font-size:22px;margin:0 0 22px}.rotateCard #portraitFull{padding:15px 23px;font-size:17px;min-height:52px}.rotateCard p{font-size:14px;line-height:1.8;margin:22px 0 0;color:#d5e6df}.rotateCard #portraitFull svg{width:24px;height:24px;margin:0}
 </style></head>
 <body><canvas id="view"></canvas><div id="wrap">
 <div id="home" class="veil"><div class="copy"><div class="eyebrow">Yangzijin Campus</div><h1><strong>扬子津</strong>奶蛙漫游记</h1><button class="primary" id="start" data-icon="play">开始游戏</button></div>
@@ -70,11 +72,11 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 <div class="option"><label for="vol">音效音量</label><input id="vol" type="range" min="0" max="100" value="58"><output id="pct">58%</output></div>
 <small id="perf"></small><div id="info"></div><div class="buttons"><button id="reset">重新开始</button><button id="resume" class="go">继续游戏</button></div></div></div>
 <div id="load" class="veil"><div><b>扬子津 · 奶蛙漫游记</b><br><progress id="meter" max="100" value="0"></progress><p id="status">正在准备校园场景</p><button id="retry" class="primary" hidden>重新加载</button></div></div>
-<div id="rotate" class="veil"><div><div data-icon="rotate"></div>请将手机转到横屏</div></div></div>
+<div id="rotate" class="veil" role="region" aria-label="横屏提示"><div class="rotateCard"><div data-icon="rotate"></div><h2>横屏玩更合适</h2><button id="portraitFull" class="primary">全屏并尝试横屏</button><p id="rotateHelp" role="status" aria-live="polite">请开启手机“自动旋转”并横放手机。微信中无法转动时，可点右上角“…”选择“在浏览器打开”。</p></div></div></div>
 <script>
 window.GAME_ASSET_BASE='./';
 (async()=>{
-const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v4.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v4.js','./fast-v4.js'];
+const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v5.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v5.js','./fast-v5.js'];
 let timers=[],cs=urls.map(()=>new AbortController()),winner=-1;
 try{
 const code=await Promise.any(urls.map((url,i)=>new Promise((resolve,reject)=>{
