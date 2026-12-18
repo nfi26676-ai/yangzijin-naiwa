@@ -71,7 +71,21 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 <small id="perf"></small><div id="info"></div><div class="buttons"><button id="reset">重新开始</button><button id="resume" class="go">继续游戏</button></div></div></div>
 <div id="load" class="veil"><div><b>扬子津 · 奶蛙漫游记</b><br><progress id="meter" max="100" value="0"></progress><p id="status">正在准备校园场景</p><button id="retry" class="primary" hidden>重新加载</button></div></div>
 <div id="rotate" class="veil"><div><div data-icon="rotate"></div>请将手机转到横屏</div></div></div>
-<script src="play.js"></script></body></html>
+<script>
+window.GAME_ASSET_BASE='./';
+(async()=>{
+const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v4.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v4.js','./fast-v4.js'];
+let timers=[],cs=urls.map(()=>new AbortController()),winner=-1;
+try{
+const code=await Promise.any(urls.map((url,i)=>new Promise((resolve,reject)=>{
+const go=async()=>{let timer=setTimeout(()=>cs[i].abort(),45000);try{let r=await fetch(url,{signal:cs[i].signal});if(!r.ok)throw Error(r.status);let code=await r.text();if(code.length<10000)throw Error('Incomplete script');if(winner<0){winner=i;resolve(code)}else reject(Error('duplicate'))}catch(e){reject(e)}finally{clearTimeout(timer)}};
+if(i===0)go();else timers.push(setTimeout(go,i*1600))
+})));
+const script=document.createElement('script');script.textContent=code;document.body.append(script)
+}catch(e){document.getElementById('status').textContent='网络连接失败，请重新加载';document.getElementById('retry').hidden=false}
+finally{timers.forEach(clearTimeout);cs.forEach((c,i)=>{if(i!==winner)c.abort()})}
+})();
+</script></body></html>
 
 
 <!--
