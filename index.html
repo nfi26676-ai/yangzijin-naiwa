@@ -72,16 +72,32 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
  .mobile #tap{top:21%;font-size:12px;max-width:90vw;white-space:normal;text-align:center}
  #durability{top:calc(var(--up) + 49px);max-width:86vw}
 }
+#atlas{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#092927be;transition:opacity .18s;backdrop-filter:blur(7px)}
+.cart{display:flex;flex-direction:column;width:min(1160px,96vw);height:92vh;height:92dvh;background:#f9f9f4;color:#133e39;border-radius:22px;overflow:hidden}
+.cart header{padding:9px 16px;background:#143f3b;color:#fff}.cart button{padding:9px 12px;border-radius:11px;background:#e1ece5;color:#17413c;font-size:14px;font-weight:650}
+.inner{display:flex;flex:1;min-height:0}.paper{position:relative;flex:1;min-height:0}.paper small{position:absolute;bottom:3px;left:5px;color:#234652;font-size:10px;background:#fffd;pointer-events:none}
+#plan{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+#zoom{position:absolute;left:8px;top:8px;display:flex;gap:4px}#zoom button{background:#fff;box-shadow:0 1px 6px #1233;font-size:12px}
+.finder{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto auto;gap:8px;padding:14px;width:280px;min-height:0}
+.finder>*{grid-column:1/-1}#repair,#allRepair{grid-column:auto;font-size:12px;padding:9px 3px}
+#find{border:1px solid #b4c9be;background:white;padding:10px;border-radius:10px;font:inherit;user-select:text;touch-action:auto;min-width:0}
+#choices{display:flex;gap:5px;flex-wrap:wrap;align-content:flex-start;overflow:auto;touch-action:pan-y}
+#choices button{touch-action:pan-y;font-size:13px;background:#eef1eb}#choices .chosen{background:#186055;color:white}#travel{background:#ffcf4d;font-weight:900;padding:12px}
+#destination{font-size:14px;font-weight:800}
+#mapBtn,#runBtn{position:fixed;right:var(--edge);top:calc(var(--up) + 52px);z-index:5;color:white;font-size:14px;padding:0}
+#runBtn{top:calc(var(--up) + 104px);pointer-events:auto}#runBtn.on{background:var(--a);color:#123}
+@media(orientation:portrait){.inner{flex-direction:column}.finder{width:100%;height:min(38dvh,290px);padding:9px;gap:5px}#choices{flex-wrap:nowrap;align-items:center;overflow-x:auto;touch-action:pan-x;min-height:38px}#choices button{flex:none;touch-action:pan-x}.cart{height:94dvh}#mapBtn,#runBtn{font-size:12px}}
+@media(max-height:500px){.cart{height:97dvh}.cart header{padding:4px 10px}.finder{padding:6px;gap:4px;width:224px}#travel,#find{padding:7px}#mapBtn{top:calc(var(--up) + 43px)}#runBtn{top:calc(var(--up) + 85px)}#mapBtn,#runBtn{font-size:12px}}
 </style></head>
 <body><canvas id="view"></canvas><div id="wrap">
 <div id="home" class="veil"><div class="copy"><div class="eyebrow">Yangzijin Campus</div><h1><strong>扬子津</strong>奶蛙漫游记</h1><button class="primary" id="start" data-icon="play">开始游戏</button></div>
 <div id="tips"><kbd>W A S D</kbd> 移动　<kbd>Space</kbd> 跳跃　<kbd>Shift</kbd> 奔跑　 鼠标右键瞄准 · 左键开火</div>
 <div id="credit">非官方校园游戏 · 场景含近似还原</div></div>
 <div id="loc" data-icon="pin">扬子津校区 · 南门</div>
-<div id="tools"><button id="sound" class="icon" aria-label="声音" data-icon="sound"></button><button id="full" class="icon" aria-label="全屏" data-icon="full"></button><button id="settings" class="icon" aria-label="设置" data-icon="gear"></button></div>
+<button id="mapBtn" class="icon" aria-label="地图">地图</button><div id="tools"><button id="sound" class="icon" aria-label="声音" data-icon="sound"></button><button id="full" class="icon" aria-label="全屏" data-icon="full"></button><button id="settings" class="icon" aria-label="设置" data-icon="gear"></button></div>
 <div id="hud" class="veil" hidden>
 <div id="durability" hidden><span id="focusName"></span><div id="cells"></div></div><div id="reticle" data-icon="dot"></div><div id="tap" hidden></div>
-<div id="touch"><div id="pad"><div id="knob"></div></div><button class="action" id="aim" aria-label="瞄准" data-icon="aim"></button><button class="action" id="jump" aria-label="跳跃" data-icon="jump"></button><button class="action" id="blast" aria-label="开火" data-icon="blast"></button></div></div>
+<button class="icon" id="runBtn" aria-label="自动奔跑">跑</button><div id="touch"><div id="pad"><div id="knob"></div></div><button class="action" id="aim" aria-label="瞄准" data-icon="aim"></button><button class="action" id="jump" aria-label="跳跃" data-icon="jump"></button><button class="action" id="blast" aria-label="开火" data-icon="blast"></button></div></div>
 <div id="pause" class="veil" hidden><div id="panel"><header><h2 id="title">游戏设置</h2><button class="icon" id="close" aria-label="关闭" data-icon="close"></button></header>
 <div class="option">画面质量<div id="levels"><button>低</button><button>中</button><button>高</button></div></div>
 <div class="option"><label for="vol">音效音量</label><input id="vol" type="range" min="0" max="100" value="58"><output id="pct">58%</output></div>
@@ -91,7 +107,7 @@ h2{margin:0;font-size:25px}header,.option,.buttons{display:flex;align-items:cent
 <script>
 window.GAME_ASSET_BASE='./';
 (async()=>{
-const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v6.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v6.js','./fast-v6.js'];
+const urls=['https://testingcf.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v7.js','https://fastly.jsdelivr.net/gh/nfi26676-ai/yangzijin-naiwa@main/fast-v7.js','./fast-v7.js'];
 let timers=[],cs=urls.map(()=>new AbortController()),winner=-1;
 try{
 const code=await Promise.any(urls.map((url,i)=>new Promise((resolve,reject)=>{
